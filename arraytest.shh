@@ -1,0 +1,32 @@
+#!/bin/bash
+
+nomes=()
+
+add_name() {
+  read -p "Enter a name: " nome
+  nomes+=("$nome")
+}
+
+show_name() {
+  for n in "${nomes[@]}"; do
+    echo "$n"
+  done
+}
+
+show_menu() {
+  echo "1 - add"
+  echo "2 - show"
+  echo "3 - exit"
+}
+
+while true; do
+  show_menu
+  read -p "Choice: " option
+
+  case $option in
+    1) add_name ;;
+    2) show_name ;;
+    3) echo "bye!"; break ;;
+    *) echo "option invalid" ;;
+  esac
+done
